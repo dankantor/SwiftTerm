@@ -5083,6 +5083,7 @@ open class Terminal {
     public func resetToInitialState ()
     {
         endSynchronizedOutput ()
+        userScrolling = false
         options.rows = rows
         options.cols = cols
         let savedCursorHidden = cursorHidden

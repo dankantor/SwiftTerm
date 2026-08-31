@@ -1842,7 +1842,13 @@ extension TerminalView {
         let displayBuffer = terminal.displayBuffer
         if row != displayBuffer.yDisp {
             terminal.setViewYDisp (row)
-            
+
+            // Keep the emulator's user-scroll state in sync with the viewport:
+            // while the user is above the bottom, Terminal.scroll() must not snap
+            // yDisp back to yBase on new output; once the user returns to the
+            // bottom, output follows again. Never engage in the alternate buffer.
+            terminal.userScrolling = !terminal.isDisplayBufferAlternate && row < displayBuffer.yBase
+
             // tell the terminal we want to refresh all the rows
             terminal.refresh (startRow: 0, endRow: terminal.rows)
             
