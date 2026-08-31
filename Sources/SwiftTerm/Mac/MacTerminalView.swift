@@ -1881,7 +1881,7 @@ open class TerminalView: NSView, NSTextInputClient, NSUserInterfaceValidations, 
         clipboard.setString(str, forType: .string)
     }
     
-    public override func selectAll(_ sender: Any?)
+    open override func selectAll(_ sender: Any?)
     {
         selectAll ()
     }
@@ -1987,7 +1987,7 @@ open class TerminalView: NSView, NSTextInputClient, NSUserInterfaceValidations, 
     
     var didSelectionDrag: Bool = false
     
-    public override func mouseUp(with event: NSEvent) {
+    open override func mouseUp(with event: NSEvent) {
         let hit = calculateMouseHit(with: event).grid
         updateHoverLink(at: hit, commandOverride: commandActive || event.modifierFlags.contains(.command))
         if let result = linkForClick(at: hit, hasCommandModifier: event.modifierFlags.contains(.command)) {
