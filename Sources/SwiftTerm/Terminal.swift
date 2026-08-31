@@ -747,6 +747,18 @@ open class Terminal {
         return buffer.lines [row-buffer.linesTop]
     }
 
+    /// Total number of rows stored in the active buffer, including scrollback.
+    public var totalBufferRows: Int {
+        buffer.lines.count
+    }
+
+    /// Scroll-invariant index of the oldest row still retained in the active
+    /// buffer. Starts at zero and grows once a full scrollback recycles lines,
+    /// matching the row coordinates accepted by `getScrollInvariantLine`.
+    public var scrollInvariantTopRow: Int {
+        buffer.linesTop
+    }
+
     /// Returns the character at the specified column and row, these are zero-based
     /// - Parameter col: column to retrieve, starts at 0
     /// - Parameter row: row to retrieve, starts at 0
