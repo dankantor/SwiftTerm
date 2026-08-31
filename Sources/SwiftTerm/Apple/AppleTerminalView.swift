@@ -1900,7 +1900,7 @@ extension TerminalView {
     {
         search.invalidate()
         // Preserve manual selection while output is streaming when mouse reporting is disabled.
-        if allowMouseReporting {
+        if allowMouseReporting && clearsSelectionOnOutput {
             selection.active = false
         }
         startDisplayUpdates()

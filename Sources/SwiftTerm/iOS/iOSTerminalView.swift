@@ -142,6 +142,11 @@ open class TerminalView: UIScrollView, UITextInputTraits, UIKeyInput, UIScrollVi
      */
     public var allowMouseReporting: Bool = true
 
+    /// When true (the default, matching historical behavior) any active selection is cleared
+    /// as new output is processed while `allowMouseReporting` is true. Set to false to keep
+    /// the user's selection stable while output streams.
+    public var clearsSelectionOnOutput: Bool = true
+
     /// Controls how link tracking resolves hovered links:
     /// `.explicit` = OSC 8 only, `.implicit` = explicit + implicit fallback, `.none` = off.
     public var linkReporting: LinkReporting = .implicit
@@ -1356,7 +1361,7 @@ open class TerminalView: UIScrollView, UITextInputTraits, UIKeyInput, UIScrollVi
     
     open func linefeed(source: Terminal) {
         // Preserve manual selection while output is streaming when mouse reporting is disabled.
-        if allowMouseReporting {
+        if allowMouseReporting && clearsSelectionOnOutput {
             selection.selectNone()
             disableSelectionPanGesture()
         }

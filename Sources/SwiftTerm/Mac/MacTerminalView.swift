@@ -577,15 +577,20 @@ open class TerminalView: NSView, NSTextInputClient, NSUserInterfaceValidations, 
     
     open func linefeed(source: Terminal) {
         // Preserve manual selection while output is streaming when mouse reporting is disabled.
-        if allowMouseReporting {
+        if allowMouseReporting && clearsSelectionOnOutput {
             selection.selectNone()
         }
     }
-    
+
     /// This vaiable controls whether mouse events are sent to the application running under the
     /// terminal if it has requested the data.   This poses a problem for selection, so users
     /// need a way of toggling this behavior.
     public var allowMouseReporting: Bool = true
+
+    /// When true (the default, matching historical behavior) any active selection is cleared
+    /// as new output is processed while `allowMouseReporting` is true. Set to false to keep
+    /// the user's selection stable while output streams.
+    public var clearsSelectionOnOutput: Bool = true
 
     /// Controls how link tracking resolves hovered links:
     /// `.explicit` = OSC 8 only, `.implicit` = explicit + implicit fallback, `.none` = off.
